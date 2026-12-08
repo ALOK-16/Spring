@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           https://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+           https://www.springframework.org/schema/context/spring-context.xsd
+           http://www.springframework.org/schema/util
+           https://www.springframework.org/schema/util/spring-util.xsd">
+<context:component-scan base-package="org.example.stereotype"/>
+    <context:component-scan base-package="org.example.spel"/>
+    <!-- Scan your package -->
+    <context:component-scan base-package="org.example"/>
+    <!-- Enable @PostConstruct, @Autowired, etc -->
+    <context:annotation-config/>
+    <!--STAND-ALONE-LIST-->
+<util:list list-class="java.util.LinkedList" id="myfriends">
+<value>alok</value>
+    <value>virat</value>
+    <value>dhoni</value>
+    <value>tom</value>
+    <value>ana</value>
+    <value>rachel</value>
+</util:list>
+    <!--STAND-ALONE-MAP-->
+    <util:map map-class="java.util.HashMap" id="coursestructure">
+<entry key="core java" value="6000"/>
+        <entry key="adv java" value="4000"/>
+        <entry key="spring" value="8000"/>
+        <entry key="sping boot" value="10000"/>
+    </util:map>
+    <!--STAND-ALONE-PROPERTY-->
+    <util:properties id="prop">
+        <prop key="driver">com.mysql.jdbc.Driver</prop>
+<prop key="username">root</prop>
+        <prop key="password">HARENDRA@5</prop>
+    </util:properties>
+    <util:list list-class="java.util.ArrayList" id="add">
+        <value>Mumbai</value>
+        <value>Banglore</value>
+        <value>Seattle</value>
+        <value>LA</value>
+    </util:list>
+    <bean id="student" class="org.example.Student">
+        <property name="StudentId">
+            <value>1</value>
+        </property>
+        <property name="StudentName">
+            <value>Alok Shukla</value>
+        </property>
+        <property name="StudentAddress">
+            <value>Mumbai</value>
+        </property>
+    </bean>
+    <bean id="employee" class="org.example.collections.Employee">
+        <property name="name" value="alok"/>
+        <property name="phones">
+            <list>
+                <value>2345678876</value>
+                <value>3456789098</value>
+                <value>3456789876</value>
+                <null/>
+            </list>
+        </property>
+
+        <property name="addresses">
+            <set>
+                <value>mumbai</value>
+                <value>uttar pradesh</value>
+                <value>kerela</value>
+                <value>chandigarh</value>
+            </set>
+        </property>
+        <property name="courses">
+            <map>
+                <entry key="java" value="2 months"/>
+                <entry key="servlet" value="1 months"/>
+                <entry key="jdbc" value="15 days"/>
+                <entry key="spring" value="2 months"/>
+
+            </map>
+
+        </property>
+    </bean>
+    <bean class="org.example.reference.Test2" name="test2">
+        <property name="y" value="20"/>
+    </bean>
+    <bean class="org.example.reference.Test1" name="test1">
+        <property name="x" value="10"/>
+        <property name="t2" ref="test2"/>
+    </bean>
+    <bean class="org.example.constructor.Person" name="person">
+        <constructor-arg value="ALOK"/>
+        <constructor-arg value="1"/>
+    </bean>
+    <!-- <bean class="org.example.lifecycle.Cycle" name="cycle" init-method="init" destroy-method="destroy">
+         <property name="price" value="150000"/>
+     </bean>-->
+    <!--<bean class="org.example.lifecycle.Machine" name="machine">
+        <property name="price" value="250000"/>
+            </bean>-->
+    <!--<bean class="org.example.lifecycle.Course" name="course">
+        <property name="Subject" value="spring boot"/>
+    </bean>-->
+    <bean class="org.example.autowire.Address" name="address">
+        <property name="State" value="Maharastra"/>
+        <property name="City" value="Mumbai"/>
+    </bean>
+    <bean class="org.example.autowire.Business" name="business"/>
+    <bean class="org.example.standalonecollection.SchoolGroup" name="schoolgroup">
+        <property name="Friends" ref="myfriends"/>
+        <property name="FeeStructure" ref="coursestructure"/>
+        <property name="properties" ref="prop"/>
+       <!-- <property name="Friends">
+            <ref bean="myfriend"/>
+                </property>-->
+    </bean >
+    <bean class="org.example.staticdi.Car" name="car">
+<property name="carname" value="BMW"/>
+    </bean>
+    <bean class="org.springframework.jdbc.datasource.DriverManagerDataSource" name="ds">
+        <property name="driverClassName" value="com.mysql.cj.jdbc.Driver"/>
+        <property name="url" value="jdbc:mysql://127.0.0.1:3306/SPRING_JDBC"/>
+        <property name="username" value="root"/>
+        <property name="password" value="HARENDRA@5"/>
+    </bean>
+    <bean id="jdbcTemplate"  class="org.springframework.jdbc.core.JdbcTemplate">
+        <property name="dataSource" >
+            <ref bean="ds"/>
+        </property>
+
+    </bean>
+    <bean class="org.example.springjdbc.dao.StudentDaoImplementation" name="studentdao">
+        <property name="jdbcTemplate" ref="jdbcTemplate"/>
+    </bean>
+
+</beans>
